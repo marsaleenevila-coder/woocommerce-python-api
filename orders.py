@@ -24,8 +24,20 @@ def create_order(
     if status not in allowed_statuses:
         raise ValueError(f"Unsupported order status: {status}")
 
-    if product_id <= 0 or quantity <= 0:
-        raise ValueError("Product ID and quantity must be positive.")
+    if (
+        isinstance(product_id, bool)
+        or not isinstance(product_id, int)
+        or product_id <= 0
+    ):
+        raise ValueError("Product ID must be a positive integer.")
+
+    if (
+        isinstance(quantity, bool)
+        or not isinstance(quantity, int)
+        or quantity <= 0
+    ):
+
+        raise ValueError("Quantity must be a positive integer.")
 
     first_name, _, last_name = customer_name.partition(" ")
 
@@ -123,8 +135,12 @@ def get_order_by_id(
 ) -> dict:
     """Retrieve a WooCommerce order by ID."""
 
-    if order_id <= 0:
-        raise ValueError("Order ID must be positive.")
+    if (
+        isinstance(order_id, bool)
+        or not isinstance(order_id, int)
+        or order_id <= 0
+    ):
+        raise ValueError("Order ID must be a positive integer.")
 
     response = client.request(
         method="GET",
@@ -197,29 +213,7 @@ def display_orders(client: WooCommerceClient, orders: list) -> None:
         print(f"Email          : {billing.get('email', 'N/A')}")
         print(f"Total          : ₹{order.get('total', '0')}")
 
-        print("\nPRODUCT DETAILS")
         print("-" * 100)
-
-        for item in order.get("line_items", []):
-            product_id = item.get("product_id")
-            product = client.request(
-                method="GET",
-                endpoint=f"products/{product_id}",
-            )
-
-            stock_status = product.get("stock_status", "N/A")
-
-            if stock_status == "instock":
-                stock_status = "In Stock"
-            elif stock_status == "outofstock":
-                stock_status = "Out of Stock"
-            else:
-                stock_status = "N/A"
-
-            print(f"Product        : {item.get('name')}")
-            print(f"Quantity       : {item.get('quantity')}")
-            print(f"Stock Status   : {stock_status}")
-            print("-" * 100)
 
 def get_product_stock_status(product_id: int) -> dict:
     """Retrieve product stock status from WooCommerce."""
@@ -274,19 +268,9 @@ def display_order_details(client: WooCommerceClient, order: dict) -> None:
             endpoint=f"products/{product_id}",
         )
 
-        stock_status = product.get("stock_status", "N/A")
-
-        if stock_status == "instock":
-            stock_status = "In Stock"
-        elif stock_status == "outofstock":
-            stock_status = "Out of Stock"
-        else:
-            stock_status = "N/A"
-
         print(f"Product Name   : {item.get('name')}")
         print(f"Product ID     : {product_id}")
         print(f"Quantity       : {item.get('quantity')}")
-        print(f"Stock Status   : {stock_status}")
         print(f"Item Total     : ₹{item.get('total')}")
         print("-" * 70)
 

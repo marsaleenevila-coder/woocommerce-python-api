@@ -93,6 +93,6 @@ def get_order_details(
 
     except WooCommerceAPIError as error:
         raise HTTPException(
-            status_code=502,
+            status_code=error.status_code,
             detail=str(error),
         ) from error

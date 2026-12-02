@@ -12,8 +12,15 @@ def fetch_all_pages(
 ) -> list:
     """Retrieve all API records in batches using pagination."""
 
-    if per_page < 1 or per_page > 100:
-        raise ValueError("per_page must be between 1 and 100.")
+    if (
+        isinstance(per_page, bool)
+        or not isinstance(per_page, int)
+        or per_page < 1
+        or per_page > 100
+    ):
+        raise ValueError(
+            "per_page must be an integer between 1 and 100."
+        )
 
     all_records = []
     page = 1

@@ -1,4 +1,4 @@
-import httpx
+﻿import httpx
 import pytest
 
 import api_client
@@ -118,8 +118,8 @@ def test_request_sends_json_data(monkeypatch):
     [
         (401, "Authentication failed"),
         (403, "Access denied"),
-        (404, "API endpoint not found"),
-        (500, "WooCommerce returned HTTP 500"),
+        (404, "API endpoint or resource not found"),
+        (500, "Internal server error on the WordPress server"),
     ],
 )
 def test_http_errors_are_handled(
@@ -146,7 +146,7 @@ def test_timeout_error_is_handled(monkeypatch):
         ),
     )
 
-    with pytest.raises(WooCommerceAPIError, match="Request timed out"):
+    with pytest.raises(WooCommerceAPIError, match="Network timeout"):
         client.request("GET", "products")
 
 
@@ -159,7 +159,7 @@ def test_connection_error_is_handled(monkeypatch):
         ),
     )
 
-    with pytest.raises(WooCommerceAPIError, match="Could not connect"):
+    with pytest.raises(WooCommerceAPIError, match="API connection failed"):
         client.request("GET", "products")
 
 

@@ -20,3 +20,9 @@ htmlcov/
 postman/collections/
 postman/environments/
 postman/globals/
+
+# Local fulfillment and order simulation records
+completion_records/
+delivery_records/
+packing_records/
+shipment_records/

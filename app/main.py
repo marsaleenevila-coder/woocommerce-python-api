@@ -1,5 +1,8 @@
-
 from fastapi import FastAPI
+
+from app.routers import fulfillment_router
+from app.routers import validation_router
+from app.routers import digital_download_router
 
 from app.routers import (
     product_router,
@@ -41,9 +44,20 @@ app.include_router(
     product_router.router
 )
 
-
 # ORDER ROUTER
 
 app.include_router(
     order_router.router
 )
+
+# ORDER FULFILLMENT
+
+app.include_router(fulfillment_router.router)
+
+# ORDER VALIDATION
+
+app.include_router(validation_router.router)
+
+# DIGITAL DOWNLOAD PERMISSION
+
+app.include_router(digital_download_router.router)

@@ -9,7 +9,7 @@ from app.services.product_service import (
     retrieve_products,
     find_products_by_name,
     find_products_by_sku,
-    find_products_by_keyword,
+    #find_products_by_keyword,
 )
 
 
@@ -78,16 +78,16 @@ def search_by_sku(
 # 4. SEARCH PRODUCTS BY KEYWORD
 # --------------------------------------------------
 
-@router.get("/search/keyword")
-def search_by_keyword(
-    keyword: str = Query(..., min_length=1),
-    page: int = Query(1, ge=1),
-    per_page: int = Query(10, ge=1, le=100),
-    client: WooCommerceClient = Depends(get_woocommerce_client),
-):
-    return find_products_by_keyword(
-        client=client,
-        keyword=keyword.strip(),
-        page=page,
-        per_page=per_page,
-    )
+# @router.get("/search/keyword")
+# def search_by_keyword(
+#     keyword: str = Query(..., min_length=1),
+#     page: int = Query(1, ge=1),
+#     per_page: int = Query(10, ge=1, le=100),
+#     client: WooCommerceClient = Depends(get_woocommerce_client),
+# ):
+#     return find_products_by_keyword(
+#         client=client,
+#         keyword=keyword.strip(),
+#         page=page,
+#         per_page=per_page,
+#     )
