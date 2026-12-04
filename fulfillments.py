@@ -1,14 +1,17 @@
-
 from numbers import Real
 
-from api_client import WooCommerceClient
+from api_client import WooCommerceAPIError, WooCommerceClient
 
 
 class FulfillmentManager:
     """Manage WooCommerce order fulfillments."""
 
-    def __init__(self):
-        self.client = WooCommerceClient()
+    def __init__(self, client: WooCommerceClient | None = None):
+        """Initialize the manager with an optional injected WooCommerce client."""
+
+        self.client = (
+            client if client is not None else WooCommerceClient()
+        )
 
     # --------------------------------------------------
     # 1. LIST FULFILLMENTS
@@ -632,7 +635,7 @@ class FulfillmentManager:
 
                 imported_count += 1
 
-            except Exception as error:
+            except (WooCommerceAPIError, ValueError) as error:
                 results.append({
                     "order_id": record["order_id"],
                     "success": False,
